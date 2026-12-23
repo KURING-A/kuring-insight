@@ -316,3 +316,44 @@ footer.site p { margin: 6px 0; line-height: 1.7; max-width: 560px; }
 /* 중간 원문 버튼: 아래 메인 버튼보다 가볍게 */
 .cta.cta-soft { background: var(--surface); color: var(--ink); border: 1.5px solid var(--ink); margin: 0; }
 .cta.cta-soft .cta-text span { opacity: .8; }
+
+/* 정보형 글 본문: 소제목·문단·목록·표·출처 (2026-12-24 추가) */
+.block.article-sec h2 {
+  font-size: 19px; font-weight: 750; letter-spacing: -.02em; text-transform: none; color: var(--ink);
+}
+.block.article-sec h2::after { display: none; }
+.block h3 { margin: 22px 0 8px; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.block p:not([class]) { margin: 10px 0; color: var(--ink-soft); font-size: 15px; line-height: 1.75; }
+.block p a, .block li a, .srclist a, .toc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.block ul:not([class]), .block ol:not([class]) {
+  margin: 10px 0; padding-left: 22px; display: grid; gap: 6px;
+  font-size: 15px; line-height: 1.7; color: var(--ink-soft);
+}
+.tablewrap {
+  overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  -webkit-overflow-scrolling: touch;
+}
+.tablewrap table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; min-width: 560px; }
+.tablewrap th, .tablewrap td { padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tablewrap th { background: var(--surface-2); font-weight: 700; font-size: 13px; }
+.tablewrap tr:last-child td { border-bottom: 0; }
+.tablewrap td.r, .tablewrap th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tablewrap td.c, .tablewrap th.c { text-align: center; }
+.srclist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; line-height: 1.65; color: var(--ink-soft); }
+.srclist li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.srclist b { color: var(--ink); font-weight: 650; }
+.toc a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 640px) {
+  .block.article-sec h2 { font-size: 17.5px; }
+  .tablewrap table { min-width: 540px; }
+}
+
+/* 넓은 표가 있는 정보형 글이 모바일에서 페이지 전체를 밀지 않도록 (2026-12-24) */
+.post-main > article { min-width: 0; }
+@media (max-width: 900px) {
+  .post-main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .tablewrap table { min-width: 0; }
+  .tablewrap th, .tablewrap td { padding: 8px 9px; font-size: 13px; }
+}
